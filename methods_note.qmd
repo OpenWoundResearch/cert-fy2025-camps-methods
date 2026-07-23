@@ -1,0 +1,202 @@
+---
+title: "FY2025 Medicare FFS CERT Analysis of CAMPS Products: Data Source and Methods"
+author:
+  - name: "Zwelithini Tunyiswa"
+    affiliation: "Open Wound Research"
+date: "2026-07-23"
+format:
+  typst:
+    papersize: us-letter
+    margin:
+      x: 1.6cm
+      y: 1.8cm
+    fontsize: 10pt
+    toc: true
+    toc-depth: 2
+    section-numbering: 1.1.1
+---
+
+## Purpose
+
+This note documents the data source, definitions, and reproducible method behind a set of
+statistics on Cellular, Acellular, and Matrix-like Products (CAMPS, the skin substitute
+category) drawn from the FY2025 Medicare Fee-for-Service (FFS) Comprehensive Error Rate
+Testing (CERT) program. It exists so those figures can be cited and independently
+reproduced without reference to social media or a blog. Two reproduction paths are given:
+an authoritative Python script and a step-by-step Excel recipe that requires no programming.
+
+The headline results:
+
+- CAMPS claims were flagged as improper (a "Disagree" review decision) at **16.0%** of
+  sampled line items, versus **14.1%** for the full Medicare FFS CERT sample.
+- Among denied CAMPS claims, **Medical Necessity** (30.0% vs 17.3%) and **Incorrect Coding**
+  (23.3% vs 17.4%) errors were both markedly more common than in the overall sample, while
+  **No Documentation** errors were absent for CAMPS.
+
+## Data source
+
+All figures are computed from a single public file:
+
+- **Dataset:** Medicare Fee-for-Service Comprehensive Error Rate Testing, Public Use File
+  (Free), published by the Centers for Medicare and Medicaid Services (CMS) on the CMS open
+  data portal.
+- **Landing page:** `https://data.cms.gov/provider-compliance/fee-for-service-error-rate-improper-payment/medicare-fee-for-service-comprehensive-error-rate-testing`
+- **Open Data API (latest version, reporting year 2025):**
+  `https://data.cms.gov/data-api/v1/dataset/6395b458-2f89-4828-8c1a-e1e16b723d48/data`
+- **Reporting year 2025** covers claims submitted 1 July 2023 through 30 June 2024.
+- **Accessed:** 23 July 2026. The file contained 163,940 line items.
+- CMS provides a Data Dictionary and a Methodology document on the landing page; both are
+  authoritative references for the field definitions used here.
+
+The file is line-item level: one row per reviewed claim line, with the columns
+`claim_control_number`, `Part`, `DRG`, `HCPCS Procedure Code`, `Provider Type`,
+`Type of Bill`, `Review Decision`, and `Error Code`.
+
+**Privacy suppression (important caveat).** To protect against beneficiary
+re-identification, CMS removes HCPCS codes considered rare (10 or fewer claims in the
+Medicare FFS universe for the reporting period) from this public file. The CAMPS counts
+below therefore describe the CAMPS claims that remain in the public sample, not the full
+CERT universe.
+
+## Definitions
+
+### What counts as CAMPS
+
+CAMPS line items are isolated by their HCPCS procedure code, using two rules combined with
+a logical OR:
+
+| Rule | HCPCS pattern | Codes |
+|------|---------------|-------|
+| Application codes | `^A20(0[1-9]\|1[0-3])` | A2001 through A2013 |
+| Product codes | `^Q4[1-9]` | Q41xx through Q49xx |
+
+### The two rates that are easy to confuse
+
+CMS headlines a national **improper payment rate of 6.55%** for FY2025. That figure is
+**dollar-weighted**: it is the share of Medicare FFS *dollars* estimated to be paid
+improperly. It is not broken out by product category, and it is not what the numbers in this
+note measure.
+
+Every percentage in this note is instead a **count-based rate**:
+
+- **Disagree rate** = the number of sampled *line items* with a `Review Decision` of
+  `Disagree`, divided by the total number of sampled line items (in the group of interest).
+- **Error mix** = the distribution of `Error Code` values among the `Disagree` line items
+  only.
+
+Because the denominators differ (dollars versus sampled claim lines), the 6.55% figure and
+the 14.1% / 16.0% disagree rates are not comparable, and neither can be found by looking for
+the other in the CMS summary report. A "Disagree" is a payment-accuracy finding, not an
+allegation of fraud.
+
+## Results
+
+### Counts
+
+Within the FY2025 public sample, CAMPS accounted for **173 unique claims (188 line items)**
+spanning **26 unique HCPCS codes**. 82.4% were Part B line items and 17.6% were Part A
+(excluding Inpatient Hospital PPS).
+
+### Disagree rate and error mix
+
+The CAMPS disagree rate was **16.0%** versus **14.1%** for the overall CERT sample. The
+composition of errors among denied claims diverged more sharply than the overall rate, as
+shown below.
+
+![CAMPS vs. Overall CERT: error type distribution among claims with Disagree decisions, FY2025.](figures/error_type_table.png){width=80%}
+
+![Error type distribution: CAMPS vs. Overall CERT, FY2025.](figures/error_type_chart.png){width=95%}
+
+Two findings stand out: Medical Necessity errors were nearly double the overall rate (30.0%
+vs 17.3%), and Incorrect Coding was elevated (23.3% vs 17.4%). No CAMPS claim in the sample
+was flagged for No Documentation.
+
+### Variation by setting and provider type
+
+By claim type, Part A (institutional, excluding Inpatient Hospital PPS) line items had a
+**24.2%** disagree rate versus **14.2%** for Part B. By provider category, podiatrists and
+institutional providers had the highest rates, roughly double those of physicians and
+advanced practitioners.
+
+![CAMPS disagree rate by provider category, FY2025 CERT sample.](figures/provider_disagree_table.png){width=70%}
+
+![CAMPS disagree rate by provider category, FY2025.](figures/provider_disagree_chart.png){width=95%}
+
+Two provider-type groups with a single line item each (a physical therapist in private
+practice, and one "Unknown Provider Type" line) are excluded from the provider-category rates
+above because a rate on one observation is not meaningful.
+
+Error risk was also concentrated by product: a single high-volume product accounted for half
+of all CAMPS errors, and the top two products together for more than 70%.
+
+## Reproduction A: Python (authoritative)
+
+The scripts in this package reproduce every number above from the frozen file. With the
+Pixi environment for this project:
+
+```bash
+# 1. Pull and freeze the file from the CMS Open Data API (writes data/cert_ffs_2025.csv + .parquet)
+pixi run pythonpull_cert_data.py
+
+# 2. Reproduce all statistics (asserts each headline value; writes results.json)
+pixi run pythoncert_camps_analysis.py
+
+# 3. Regenerate the table and chart
+pixi run pythonmake_figures.py
+```
+
+`cert_camps_analysis.py` fails loudly if any headline value changes, so a passing run is
+itself the verification. `cert_camps_analysis.ipynb` is a narrative walk-through of the same
+steps.
+
+## Reproduction B: Excel (no programming)
+
+The file has 163,940 rows, which is within Excel's row limit. The following reproduces the
+two headline figures (173 claims / 188 line items, and the 16.0% disagree rate) without code.
+
+1. **Get the data.** On the dataset landing page, choose Download and save the reporting year
+   2025 file as CSV. Open it in Excel. The columns land in order: A `claim_control_number`,
+   B `Part`, C `DRG`, D `HCPCS Procedure Code`, E `Provider Type`, F `Type of Bill`,
+   G `Review Decision`, H `Error Code`.
+
+2. **Flag CAMPS rows.** In cell `I1` type `is_camps`. In `I2` enter the formula below and
+   fill it down the whole column. It returns 1 for a CAMPS line and 0 otherwise.
+
+   ```
+   =IF(OR(AND(LEFT(D2,3)="A20", IFERROR(VALUE(MID(D2,4,2)),0)>=1, IFERROR(VALUE(MID(D2,4,2)),99)<=13),
+         AND(LEFT(D2,2)="Q4",  IFERROR(VALUE(MID(D2,3,1)),0)>=1, IFERROR(VALUE(MID(D2,3,1)),0)<=9)), 1, 0)
+   ```
+
+   `=SUM(I:I)` should return **188** (the CAMPS line items).
+
+3. **Count unique claims.** Select the data, Insert > PivotTable, and tick "Add this data to
+   the Data Model" (this enables distinct counts). Put `is_camps` in Filters and set it to 1.
+   Drag `claim_control_number` into Values, then in Value Field Settings choose
+   **Distinct Count**. The result is **173**. Repeat with `HCPCS Procedure Code` for the
+   **26** unique codes.
+
+4. **Disagree rate.** In a PivotTable filtered to `is_camps = 1`, put `Review Decision` in
+   Rows and any field as Count in Values. `Disagree` shows **30** of 188, that is **16.0%**.
+   Remove the `is_camps` filter to get the overall rate: **23,119** of 163,940, that is
+   **14.1%**.
+
+5. **Error mix.** Filter to `is_camps = 1` and `Review Decision = Disagree`. Put `Error Code`
+   in Rows and Count in Values, then show values as "% of Column Total": Medical Necessity
+   **30.0%**, Incorrect Coding **23.3%**, Insufficient Documentation 40.0%, Other 6.7%.
+
+## Suggested citation
+
+**For the derived analysis (this note):**
+
+> Tunyiswa Z. FY2025 Medicare FFS CERT Analysis of CAMPS Products: Data Source and Methods.
+> Open Wound Research; 2026. doi:10.5281/zenodo.XXXXXXX
+
+**For the underlying data:**
+
+> Centers for Medicare and Medicaid Services. Medicare Fee-for-Service Comprehensive Error
+> Rate Testing, Public Use File, reporting year 2025. Baltimore, MD: CMS; 2026.
+> data.cms.gov/provider-compliance/fee-for-service-error-rate-improper-payment/medicare-fee-for-service-comprehensive-error-rate-testing
+> (accessed 23 July 2026).
+
+*The DOI is assigned when this note is deposited to Zenodo; replace the placeholder with the
+minted identifier.*

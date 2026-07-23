@@ -1,0 +1,153 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "title": {
+      "anchor": "middle",
+      "fontSize": 15
+    },
+    "view": {
+      "continuousHeight": 300,
+      "continuousWidth": 300,
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-42251ac124474c6240793dfe938da43f"
+  },
+  "datasets": {
+    "data-42251ac124474c6240793dfe938da43f": [
+      {
+        "Error Category": "Insufficient Documentation",
+        "Percent": 40.0,
+        "Sample": "CAMPS",
+        "Share": 0.4
+      },
+      {
+        "Error Category": "Medical Necessity",
+        "Percent": 30.0,
+        "Sample": "CAMPS",
+        "Share": 0.3
+      },
+      {
+        "Error Category": "Incorrect Coding",
+        "Percent": 23.3,
+        "Sample": "CAMPS",
+        "Share": 0.233
+      },
+      {
+        "Error Category": "No Documentation",
+        "Percent": 0.0,
+        "Sample": "CAMPS",
+        "Share": 0.0
+      },
+      {
+        "Error Category": "Other",
+        "Percent": 6.7,
+        "Sample": "CAMPS",
+        "Share": 0.067
+      },
+      {
+        "Error Category": "Insufficient Documentation",
+        "Percent": 38.1,
+        "Sample": "Overall CERT",
+        "Share": 0.381
+      },
+      {
+        "Error Category": "Medical Necessity",
+        "Percent": 17.3,
+        "Sample": "Overall CERT",
+        "Share": 0.17300000000000001
+      },
+      {
+        "Error Category": "Incorrect Coding",
+        "Percent": 17.4,
+        "Sample": "Overall CERT",
+        "Share": 0.174
+      },
+      {
+        "Error Category": "No Documentation",
+        "Percent": 7.2,
+        "Sample": "Overall CERT",
+        "Share": 0.07200000000000001
+      },
+      {
+        "Error Category": "Other",
+        "Percent": 20.0,
+        "Sample": "Overall CERT",
+        "Share": 0.2
+      }
+    ]
+  },
+  "encoding": {
+    "color": {
+      "field": "Sample",
+      "legend": {
+        "title": "Sample"
+      },
+      "scale": {
+        "domain": [
+          "CAMPS",
+          "Overall CERT"
+        ],
+        "range": [
+          "#009688",
+          "#FFA000"
+        ]
+      },
+      "sort": [
+        "CAMPS",
+        "Overall CERT"
+      ],
+      "type": "nominal"
+    },
+    "tooltip": [
+      {
+        "field": "Error Category",
+        "type": "nominal"
+      },
+      {
+        "field": "Sample",
+        "type": "nominal"
+      },
+      {
+        "field": "Share",
+        "format": ".1%",
+        "type": "quantitative"
+      }
+    ],
+    "x": {
+      "axis": {
+        "format": ".0%"
+      },
+      "field": "Share",
+      "title": "Share of Errors",
+      "type": "quantitative"
+    },
+    "y": {
+      "field": "Error Category",
+      "sort": [
+        "Insufficient Documentation",
+        "Medical Necessity",
+        "Incorrect Coding",
+        "Other",
+        "No Documentation"
+      ],
+      "title": null,
+      "type": "nominal"
+    },
+    "yOffset": {
+      "field": "Sample",
+      "sort": [
+        "CAMPS",
+        "Overall CERT"
+      ],
+      "type": "nominal"
+    }
+  },
+  "height": 300,
+  "mark": {
+    "type": "bar"
+  },
+  "title": "Error Type Distribution: CAMPS vs. Overall CERT",
+  "width": 560
+}

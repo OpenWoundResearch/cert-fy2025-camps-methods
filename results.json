@@ -1,0 +1,138 @@
+{
+  "n_claims": 173,
+  "n_line_items": 188,
+  "n_unique_hcpcs": 26,
+  "part_split_pct": {
+    "1. Part B": 82.4,
+    "3. Part A(Excluding Inpatient Hospital PPS)": 17.6
+  },
+  "camps_disagree": {
+    "disagree": 30,
+    "n": 188,
+    "rate": 16.0
+  },
+  "overall_disagree": {
+    "disagree": 23119,
+    "n": 163940,
+    "rate": 14.1
+  },
+  "camps_error_mix_pct": {
+    "Insufficient Documentation": 40.0,
+    "Medical Necessity": 30.0,
+    "Incorrect Coding": 23.3,
+    "Other": 6.7
+  },
+  "overall_error_mix_pct": {
+    "Insufficient Documentation": 38.1,
+    "Other": 20.0,
+    "Incorrect Coding": 17.4,
+    "Medical Necessity": 17.3,
+    "No Documentation": 7.2
+  },
+  "provider_shares_pct": {
+    "Podiatry": 21.8,
+    "Nurse Practitioner": 16.5,
+    "Dermatology": 12.2,
+    "Physician Assistant": 10.6,
+    "Plastic and Reconstructive Surgery": 6.4,
+    "Inpatient Rehabilitation Hospitals": 6.4,
+    "OPPS, Laboratory (an FI), Ambulatory (Billing an FI)": 5.9,
+    "Inpatient Rehab Unit": 4.3,
+    "General Surgery": 4.3,
+    "Pediatric Medicine": 2.1,
+    "Family Practice": 1.6,
+    "Vascular Surgery": 1.1,
+    "Critical Access Hospital (CAH) Outpatient Services": 1.1,
+    "General Practice": 1.1,
+    "Internal Medicine": 1.1,
+    "Geriatric Medicine": 1.1,
+    "Otolaryngology": 1.1,
+    "Physical Therapist in Private Practice": 0.5,
+    "Hospitalist": 0.5,
+    "Unknown Provider Type": 0.5
+  },
+  "supertype_disagree_rates": {
+    "Advanced Practitioner": {
+      "total_lines": 51,
+      "disagree": 5,
+      "disagree_rate": 9.8
+    },
+    "Institutional": {
+      "total_lines": 33,
+      "disagree": 8,
+      "disagree_rate": 24.2
+    },
+    "Physical Therapist": {
+      "total_lines": 1,
+      "disagree": 0,
+      "disagree_rate": 0.0
+    },
+    "Physician": {
+      "total_lines": 61,
+      "disagree": 6,
+      "disagree_rate": 9.8
+    },
+    "Podiatrist": {
+      "total_lines": 41,
+      "disagree": 10,
+      "disagree_rate": 24.4
+    },
+    "Unknown": {
+      "total_lines": 1,
+      "disagree": 1,
+      "disagree_rate": 100.0
+    }
+  },
+  "supertype_main": [
+    "Podiatrist",
+    "Institutional",
+    "Physician",
+    "Advanced Practitioner"
+  ],
+  "part_disagree_rates": {
+    "1. Part B": {
+      "total_lines": 155,
+      "disagree": 22,
+      "disagree_rate": 14.2
+    },
+    "3. Part A(Excluding Inpatient Hospital PPS)": {
+      "total_lines": 33,
+      "disagree": 8,
+      "disagree_rate": 24.2
+    }
+  },
+  "top_error_products": [
+    {
+      "hcpcs": "Q4158",
+      "errors": 15
+    },
+    {
+      "hcpcs": "Q4253",
+      "errors": 7
+    },
+    {
+      "hcpcs": "A2001",
+      "errors": 3
+    },
+    {
+      "hcpcs": "A2002",
+      "errors": 2
+    },
+    {
+      "hcpcs": "A2003",
+      "errors": 1
+    },
+    {
+      "hcpcs": "Q4160",
+      "errors": 1
+    },
+    {
+      "hcpcs": "A2004",
+      "errors": 1
+    }
+  ],
+  "code_set": {
+    "application": "A2001-A2013",
+    "product": "Q41xx-Q49xx"
+  }
+}

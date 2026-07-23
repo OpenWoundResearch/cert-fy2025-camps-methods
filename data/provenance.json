@@ -1,0 +1,23 @@
+{
+  "dataset_name": "Medicare Fee-for-Service Comprehensive Error Rate Testing",
+  "dataset_page": "https://data.cms.gov/provider-compliance/fee-for-service-error-rate-improper-payment/medicare-fee-for-service-comprehensive-error-rate-testing",
+  "api_endpoint": "https://data.cms.gov/data-api/v1/dataset/6395b458-2f89-4828-8c1a-e1e16b723d48/data",
+  "dataset_uuid": "6395b458-2f89-4828-8c1a-e1e16b723d48",
+  "reporting_year": 2025,
+  "claims_period": "2023-07-01 to 2024-06-30",
+  "privacy_note": "CMS suppresses HCPCS codes with <=10 claims in the FFS universe.",
+  "row_count": 163940,
+  "columns": [
+    "claim_control_number",
+    "Part",
+    "DRG",
+    "HCPCS Procedure Code",
+    "Provider Type",
+    "Type of Bill",
+    "Review Decision",
+    "Error Code"
+  ],
+  "accessed": "2026-07-23",
+  "publisher": "Centers for Medicare & Medicaid Services",
+  "license": "Public domain (U.S. Government work); Public Use File."
+}

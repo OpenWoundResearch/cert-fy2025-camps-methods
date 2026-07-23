@@ -1,0 +1,91 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "title": {
+      "anchor": "middle",
+      "fontSize": 15
+    },
+    "view": {
+      "continuousHeight": 300,
+      "continuousWidth": 300,
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-a7afeb74b5ab02af381518d77aee2de1"
+  },
+  "datasets": {
+    "data-a7afeb74b5ab02af381518d77aee2de1": [
+      {
+        "Disagree Rate": 24.4,
+        "Disagrees": 10,
+        "Line Items": 41,
+        "Provider Category": "Podiatrist",
+        "Rate": 0.244
+      },
+      {
+        "Disagree Rate": 24.2,
+        "Disagrees": 8,
+        "Line Items": 33,
+        "Provider Category": "Institutional",
+        "Rate": 0.242
+      },
+      {
+        "Disagree Rate": 9.8,
+        "Disagrees": 6,
+        "Line Items": 61,
+        "Provider Category": "Physician",
+        "Rate": 0.098
+      },
+      {
+        "Disagree Rate": 9.8,
+        "Disagrees": 5,
+        "Line Items": 51,
+        "Provider Category": "Advanced Practitioner",
+        "Rate": 0.098
+      }
+    ]
+  },
+  "encoding": {
+    "tooltip": [
+      {
+        "field": "Provider Category",
+        "type": "nominal"
+      },
+      {
+        "field": "Line Items",
+        "type": "quantitative"
+      },
+      {
+        "field": "Disagrees",
+        "type": "quantitative"
+      },
+      {
+        "field": "Rate",
+        "format": ".1%",
+        "type": "quantitative"
+      }
+    ],
+    "x": {
+      "axis": {
+        "format": ".0%"
+      },
+      "field": "Rate",
+      "title": "Disagree Rate",
+      "type": "quantitative"
+    },
+    "y": {
+      "field": "Provider Category",
+      "sort": "-x",
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "height": 240,
+  "mark": {
+    "color": "#009688",
+    "type": "bar"
+  },
+  "title": "CAMPS Disagree Rate by Provider Category",
+  "width": 560
+}

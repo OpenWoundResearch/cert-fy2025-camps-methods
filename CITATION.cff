@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite this methods note."
+title: "FY2025 Medicare FFS CERT Analysis of CAMPS Products: Data Source and Methods"
+authors:
+  - family-names: Tunyiswa
+    given-names: Zwelithini
+    affiliation: Open Wound Research
+    email: zweli@openwoundresearch.com
+date-released: "2026-07-23"
+version: "1.0.0"
+license: CC-BY-4.0
+keywords:
+  - CERT
+  - CAMPS
+  - skin substitutes
+  - Medicare
+  - improper payments
+  - wound care
+abstract: >-
+  A reproducible methods note documenting FY2025 Medicare Fee-for-Service Comprehensive Error
+  Rate Testing (CERT) statistics for Cellular, Acellular, and Matrix-like Products (CAMPS).
+  Isolating CAMPS by HCPCS code (A2001-A2013 and Q41xx-Q49xx) from the CMS CERT Public Use
+  File, the CAMPS disagree rate was 16.0% versus 14.1% for the overall sample, with elevated
+  Medical Necessity (30.0% vs 17.3%) and Incorrect Coding (23.3% vs 17.4%) errors among
+  denied claims. Includes the data source, metric definitions distinguishing the count-based
+  disagree rate from the dollar-weighted 6.55% national improper payment rate, and both Python
+  and Excel reproduction paths.
+references:
+  - type: data
+    title: "Medicare Fee-for-Service Comprehensive Error Rate Testing, Public Use File, reporting year 2025"
+    authors:
+      - name: "Centers for Medicare and Medicaid Services"
+    year: 2026
+    url: "https://data.cms.gov/provider-compliance/fee-for-service-error-rate-improper-payment/medicare-fee-for-service-comprehensive-error-rate-testing"
+    notes: "Accessed 2026-07-23. Open Data API dataset UUID 6395b458-2f89-4828-8c1a-e1e16b723d48."

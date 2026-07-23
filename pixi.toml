@@ -1,0 +1,30 @@
+[project]
+name = "cert-fy2025-camps-methods"
+version = "1.0.0"
+description = "Reproducible methods note and data for the FY2025 Medicare FFS CERT analysis of CAMPS products"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = ">=3.12"
+polars = "*"
+pandas = "*"
+numpy = "*"
+altair = "*"
+vl-convert-python = "*"
+vegafusion = "*"
+vegafusion-python-embed = "*"
+great_tables = "*"
+pyarrow = "*"
+jupyter = "*"
+nbconvert = "*"
+nbformat = "*"
+selenium = "*"
+quarto = ">=1.9"
+
+[tasks]
+pull = "python pull_cert_data.py"
+analyze = "python cert_camps_analysis.py"
+figures = "python make_figures.py"
+notebook = "jupyter nbconvert --to notebook --execute --inplace cert_camps_analysis.ipynb"
+render = "quarto render methods_note.qmd"
