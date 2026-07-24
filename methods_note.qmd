@@ -189,7 +189,7 @@ two headline figures (173 claims / 188 line items, and the 16.0% disagree rate) 
 **For the derived analysis (this note):**
 
 > Tunyiswa Z. FY2025 Medicare FFS CERT Analysis of CAMPS Products: Data Source and Methods.
-> Open Wound Research; 2026. doi:10.5281/zenodo.XXXXXXX
+> Open Wound Research; 2026. doi:10.5281/zenodo.21521234
 
 **For the underlying data:**
 
@@ -198,5 +198,5 @@ two headline figures (173 claims / 188 line items, and the 16.0% disagree rate) 
 > data.cms.gov/provider-compliance/fee-for-service-error-rate-improper-payment/medicare-fee-for-service-comprehensive-error-rate-testing
 > (accessed 23 July 2026).
 
-*The DOI is assigned when this note is deposited to Zenodo; replace the placeholder with the
-minted identifier.*
+*This DOI is the Zenodo concept identifier; it always resolves to the latest version of this note.
+Source and history: https://github.com/OpenWoundResearch/cert-fy2025-camps-methods*

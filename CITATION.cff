@@ -9,6 +9,11 @@ authors:
 date-released: "2026-07-23"
 version: "1.0.0"
 license: CC-BY-4.0
+doi: 10.5281/zenodo.21521234
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21521234
+    description: Concept DOI (resolves to the latest version)
 keywords:
   - CERT
   - CAMPS

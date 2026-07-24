@@ -1,5 +1,8 @@
 # FY2025 Medicare FFS CERT Analysis of CAMPS Products
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21521234.svg)](https://doi.org/10.5281/zenodo.21521234)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-blue.svg)](LICENSE)
+
 A citable, fully reproducible methods note behind a set of FY2025 CERT statistics on CAMPS
 (Cellular, Acellular, and Matrix-like Products / skin substitutes). It documents the data
 source, the CAMPS code set, the metric definitions, and two ways to reproduce every number:
@@ -63,7 +66,7 @@ headline number drifts.
 Derived analysis (this note):
 
 > Tunyiswa Z. FY2025 Medicare FFS CERT Analysis of CAMPS Products: Data Source and Methods.
-> Open Wound Research; 2026. doi:10.5281/zenodo.XXXXXXX
+> Open Wound Research; 2026. doi:10.5281/zenodo.21521234
 
 Underlying data:
 
